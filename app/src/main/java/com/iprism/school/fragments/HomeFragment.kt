@@ -55,6 +55,7 @@ import com.iprism.school.activities.StaffAttendanceActivity
 import com.iprism.school.activities.StudentLeaveRequestsActivity
 import com.iprism.school.activities.TechnicalSupportActivity
 import com.iprism.school.activities.TimeTableActivity
+import com.iprism.school.activities.TrainingSessionsActivity
 import com.iprism.school.activities.album.AlbumDetailsActivity
 import com.iprism.school.activities.album.CreateDayCareAlbumsActivity
 import com.iprism.school.activities.album.DayCareAlbumDetailsActivity
@@ -210,6 +211,7 @@ class HomeFragment : BaseFragment() {
         handleTimeTable()
         handleNotificationsImg()
         handleFee()
+        handleTrainingSessions()
         return binding.root
     }
 
@@ -321,6 +323,12 @@ class HomeFragment : BaseFragment() {
     private fun handleFee() {
         binding.feeLl.setOnClickListener { view ->
             startActivity(Intent(requireContext(), FeeStudentsActivity::class.java))
+        }
+    }
+
+    private fun handleTrainingSessions() {
+        binding.trainingSessionsLl.setOnClickListener { view ->
+            startActivity(Intent(requireContext(), TrainingSessionsActivity::class.java))
         }
     }
 
