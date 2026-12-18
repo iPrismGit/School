@@ -4,9 +4,9 @@ import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.iprism.school.R
 import com.iprism.school.databinding.ItemLoadingBinding
 import com.iprism.school.databinding.TrainingSessionItemBinding
-import com.iprism.school.model.trainingsessions.Response
 import com.iprism.school.model.trainingsessions.TrainingSessionsItem
 import com.iprism.school.viewholders.ItemLoadingViewHolder
 import com.iprism.school.viewholders.TrainingSessionViewHolder
@@ -35,6 +35,26 @@ class TrainingSessionsAdapter(var bookings: ArrayList<TrainingSessionsItem?>) : 
     @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         if (holder is TrainingSessionViewHolder) {
+            val trainingSession = bookings[position]!!
+            holder.binding.apply {
+                if (trainingSession.trainingType.equals("offline", true)) {
+                    ivTrainingType.setImageResource(R.drawable.location_img)
+                    tvTrainingType.text = "Offline Training"
+                } else {
+                    ivTrainingType.setImageResource(R.drawable.meeting)
+                    tvTrainingType.text = "Online Training"
+                }
+                tvDateRange.text = trainingSession.fromDate + " - " + bookings[position]!!.toDate
+                tvTime.text = trainingSession.time
+                tvSessionId.text = "Branch ID: " + trainingSession.id
+                if (trainingSession.sessionStatus.equals("completed", true)) {
+                    tvStatus.text = "Completed"
+                    tvStatus.setTextColor(tvStatus.context.resources.getColor(R.color.light_green))
+                } else {
+                    tvStatus.text = "Ongoing"
+                    tvStatus.setTextColor(tvStatus.context.resources.getColor(R.color.blue))
+                }
+            }
         }
     }
 
