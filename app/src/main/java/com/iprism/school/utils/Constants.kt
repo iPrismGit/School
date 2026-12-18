@@ -39,4 +39,5 @@ object Constants {
     const val NOTIFICATIONS_ENDPOINT = "notifications"
     const val FEES_ENDPOINT = "fees"
     const val INSERT_FEE_ENDPOINT = "insert_fee"
+    const val TRAINING_SESSIONS_ENDPOINT = "training_sessions"
 }

@@ -59,6 +59,8 @@ import com.iprism.school.model.studentsmodel.StudentsApiRequest
 import com.iprism.school.model.studentsmodel.StudentsApiResponse
 import com.iprism.school.model.timetable.TimeTableApiResponse
 import com.iprism.school.model.timetable.TimeTableRequest
+import com.iprism.school.model.trainingsessions.TrainingSessionsApiResponse
+import com.iprism.school.model.trainingsessions.TrainingSessionsRequest
 import com.iprism.school.utils.Constants
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -189,4 +191,7 @@ interface StaffApiService {
 
     @POST(Constants.INSERT_FEE_ENDPOINT)
     suspend fun insertFee(@Body request : InsertFeeRequest) : InsertFeeApiResponse
+
+    @POST(Constants.TRAINING_SESSIONS_ENDPOINT)
+    suspend fun fetchTrainingSessions(@Body request : TrainingSessionsRequest) : TrainingSessionsApiResponse
 }
