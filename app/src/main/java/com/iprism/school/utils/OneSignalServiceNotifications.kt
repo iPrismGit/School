@@ -14,6 +14,7 @@ import android.os.Vibrator
 import android.util.Log
 import com.iprism.school.R
 import com.iprism.school.activities.HomeActivity
+import com.iprism.school.activities.TrainingSessionsActivity
 
 import com.onesignal.OSNotificationReceivedEvent
 import com.onesignal.OneSignal
@@ -37,17 +38,28 @@ class OneSignalServiceNotifications : OneSignal.OSRemoteNotificationReceivedHand
     ) {
         CoroutineScope(Dispatchers.IO).launch {
             val notification = osNotificationReceivedEvent.notification
-            Log.d("notification", "Data" + notification.additionalData)
-            Log.d("notification", "notidications$notification")
+            Log.d("notificationData", "Data" + notification.additionalData)
+            Log.d("notificationData", "notidications$notification")
             OneSignal.setNotificationOpenedHandler { result ->
                 val data = result.notification.additionalData
                 val customData = data?.optString("key_name", "")
 
-                val intent = Intent(context, HomeActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    putExtra("from", "notification")
+                val type = notification.additionalData?.optString("type") ?: ""
+                Log.d("notificationType", type)
+
+                if (type.equals("training", true)) {
+                    val intent = Intent(context, TrainingSessionsActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        putExtra("from", "notification")
+                    }
+                    context.startActivity(intent)
+                } else {
+                    val intent = Intent(context, HomeActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        putExtra("from", "notification")
+                    }
+                    context.startActivity(intent)
                 }
-                context.startActivity(intent)
             }
 
             val data = notification.additionalData
