@@ -72,4 +72,4 @@ data class TrainingSessionsItem(
 
 	@field:SerializedName("session_status")
 	val sessionStatus: String
-)
+) : java.io.Serializable

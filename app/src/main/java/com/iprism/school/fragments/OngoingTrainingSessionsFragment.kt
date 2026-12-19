@@ -1,6 +1,7 @@
 package com.iprism.school.fragments
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
@@ -11,8 +12,10 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.iprism.school.activities.TrainingSessionDetailsActivity
 import com.iprism.school.adapters.TrainingSessionsAdapter
 import com.iprism.school.databinding.FragmentOngoingTrainingSessionsBinding
+import com.iprism.school.interfaces.OnSessionClickListener
 import com.iprism.school.model.trainingsessions.TrainingSessionsItem
 import com.iprism.school.model.trainingsessions.TrainingSessionsRequest
 import com.iprism.school.repositories.TrainingSessionsRepository
@@ -80,15 +83,14 @@ class OngoingTrainingSessionsFragment : Fragment() {
                 }
             })
         }
-       /* bookingsAdapter.setOnBookingItemClickListener(object :
-            OnBookingItemClickListener {
-            override fun onItemClicked(id: String, bookingType : String) {
-                val intent = Intent(requireContext(), PharmacyBookingDetailsActivity::class.java)
-                intent.putExtra("id", id)
-                intent.putExtra("bookingType", bookingType)
+        bookingsAdapter.setupListener(object :
+            OnSessionClickListener {
+            override fun onSessionClick(trainingSessionsItem: TrainingSessionsItem) {
+                val intent = Intent(requireContext(), TrainingSessionDetailsActivity::class.java)
+                intent.putExtra("sessionDetails", trainingSessionsItem)
                 startActivity(intent)
             }
-        })*/
+        })
     }
 
     private fun initViewModel() {

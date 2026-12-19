@@ -2,16 +2,27 @@ package com.iprism.school.adapters
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.iprism.school.R
 import com.iprism.school.databinding.ItemLoadingBinding
 import com.iprism.school.databinding.TrainingSessionItemBinding
+import com.iprism.school.interfaces.OnFeeStudentClickListener
+import com.iprism.school.interfaces.OnSessionClickListener
 import com.iprism.school.model.trainingsessions.TrainingSessionsItem
 import com.iprism.school.viewholders.ItemLoadingViewHolder
 import com.iprism.school.viewholders.TrainingSessionViewHolder
 
 class TrainingSessionsAdapter(var bookings: ArrayList<TrainingSessionsItem?>) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+
+
+    private lateinit var listener: OnSessionClickListener
+
+    fun setupListener(listener: OnSessionClickListener){
+        this.listener = listener
+    }
+
 
     companion object {
         private const val VIEW_TYPE_ITEM = 1
@@ -54,6 +65,9 @@ class TrainingSessionsAdapter(var bookings: ArrayList<TrainingSessionsItem?>) : 
                     tvStatus.text = "Ongoing"
                     tvStatus.setTextColor(tvStatus.context.resources.getColor(R.color.blue))
                 }
+                root.setOnClickListener(View.OnClickListener {
+                    listener.onSessionClick(trainingSession)
+                })
             }
         }
     }
