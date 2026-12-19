@@ -48,6 +48,7 @@ class TrainingSessionsAdapter(var bookings: ArrayList<TrainingSessionsItem?>) : 
         if (holder is TrainingSessionViewHolder) {
             val trainingSession = bookings[position]!!
             holder.binding.apply {
+                tvTrainingTitle.text = trainingSession.catId.replaceFirstChar { it.uppercase() } + " Training"
                 if (trainingSession.trainingType.equals("offline", true)) {
                     ivTrainingType.setImageResource(R.drawable.location_img)
                     tvTrainingType.text = "Offline Training"
