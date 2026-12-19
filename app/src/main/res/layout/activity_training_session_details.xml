@@ -266,6 +266,40 @@
                         </LinearLayout>
                     </LinearLayout>
 
+                    <LinearLayout
+                        android:id="@+id/meeting_ll"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/blue1"
+                        android:orientation="horizontal"
+                        android:paddingLeft="12dp"
+                        android:paddingTop="10dp"
+                        android:paddingRight="12dp"
+                        android:paddingBottom="10dp">
+
+                        <Button
+                            android:id="@+id/copy_link_btn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="8dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="@color/white"
+                            android:text="Copy Link"
+                            android:textColor="@color/blue"
+                            app:cornerRadius="50dp" />
+
+                        <Button
+                            android:id="@+id/join_meeting_btn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="@color/white"
+                            android:text="Join Metting"
+                            android:textColor="@color/blue"
+                            app:cornerRadius="50dp" />
+                    </LinearLayout>
+
                 </LinearLayout>
 
 
