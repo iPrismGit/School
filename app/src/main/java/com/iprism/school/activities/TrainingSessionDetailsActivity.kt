@@ -77,13 +77,13 @@ class TrainingSessionDetailsActivity : AppCompatActivity() {
 
     private fun copyLink() {
         binding.copyLinkBtn.setOnClickListener {
-            copyMeetingLink("https://meet.google.com/knk-ajnd-evj")
+            copyMeetingLink(sessionDetails!!.link)
         }
     }
 
     private fun joinMeeting() {
         binding.joinMeetingBtn.setOnClickListener {
-            joinMeeting("https://meet.google.com/knk-ajnd-evj")
+            joinMeeting(sessionDetails!!.link)
         }
     }
 
