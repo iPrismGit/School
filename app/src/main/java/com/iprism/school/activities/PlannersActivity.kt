@@ -321,7 +321,7 @@ class PlannersActivity : BaseActivity() {
                 ) {
                     classId = genderTypes[position].class_id.toString()
                     if (!classId.equals("-1", true)) {
-                        loadPlanners()
+                        refreshItems()
                     }
                 }
 

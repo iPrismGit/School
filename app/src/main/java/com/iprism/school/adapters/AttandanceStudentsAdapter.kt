@@ -11,7 +11,6 @@ import com.iprism.school.databinding.ItemLoadingBinding
 import com.iprism.school.interfaces.OnAttendanceClickListener
 import com.iprism.school.model.classteachermodel.AttendanceStudent
 import com.iprism.school.model.classteachermodel.Student
-import com.iprism.school.model.daycare.SelectedStudent
 import com.iprism.school.utils.Constants
 import com.iprism.school.viewholders.ItemLoadingViewHolder
 
@@ -24,10 +23,20 @@ class AttandanceStudentsAdapter(
     private val selectedStudents = mutableSetOf<Int>()
     private val modifiedStudents = mutableSetOf<Int>()
 
-    private lateinit var listener: OnAttendanceClickListener
+    private var listener: OnAttendanceClickListener? = null
 
     fun setupListener(listener: OnAttendanceClickListener) {
         this.listener = listener
+    }
+
+    // Sends all currently selected student IDs to Activity.
+    private fun notifySelection(type: String = "single") {
+        listener?.onAttendanceChanged(
+            ArrayList(
+                selectedStudents.map { AttendanceStudent(it) }
+            ),
+            type
+        )
     }
 
     fun addPresentStudents(newStudents: List<Student?>) {
@@ -36,12 +45,12 @@ class AttandanceStudentsAdapter(
 
             if (attendanceStatus.equals("attendance_not_given", true)) {
 
-                // Select all students by default
+                // Select all students by default.
                 selectedStudents.add(student.id)
 
             } else if (attendanceStatus.equals("attendance_given", true)) {
 
-                // Select only students whose attendance is present
+                // Select only students whose attendance is present.
                 if (student.attendance_status.equals("present", true)) {
                     selectedStudents.add(student.id)
                 }
@@ -49,15 +58,10 @@ class AttandanceStudentsAdapter(
         }
 
         // Sync default selected IDs with Activity.
-        // This is needed so the Save button receives the selected students.
-        if (attendanceStatus.equals("attendance_not_given", true)) {
-
-            listener?.onAttendanceChanged(
-                selectedStudents.map {
-                    AttendanceStudent(it)
-                } as ArrayList<AttendanceStudent>,
-                "single"
-            )
+        if (attendanceStatus.equals("attendance_not_given", true) ||
+            attendanceStatus.equals("attendance_given", true)
+        ) {
+            notifySelection("single")
         }
     }
 
@@ -127,6 +131,7 @@ class AttandanceStudentsAdapter(
                     imageView17.setImageResource(R.drawable.cartoon_img)
                 }
 
+                // Update selection image.
                 val isSelected = selectedStudents.contains(student.id)
 
                 if (isSelected) {
@@ -141,18 +146,15 @@ class AttandanceStudentsAdapter(
 
                     if (attendanceStatus.equals("attendance_not_given", true)) {
 
+                        // Toggle student selection.
                         if (selectedStudents.contains(student.id)) {
                             selectedStudents.remove(student.id)
                         } else {
                             selectedStudents.add(student.id)
                         }
 
-                        listener?.onAttendanceChanged(
-                            selectedStudents.map {
-                                AttendanceStudent(it)
-                            } as ArrayList<AttendanceStudent>,
-                            "single"
-                        )
+                        // Send all currently selected IDs.
+                        notifySelection("single")
 
                     } else if (
                         attendanceStatus.equals("attendance_given", true)
@@ -164,6 +166,7 @@ class AttandanceStudentsAdapter(
                         val currentlySelected =
                             selectedStudents.contains(student.id)
 
+                        // Toggle current selection.
                         if (currentlySelected) {
                             selectedStudents.remove(student.id)
                         } else {
@@ -173,21 +176,22 @@ class AttandanceStudentsAdapter(
                         val nowSelected =
                             selectedStudents.contains(student.id)
 
+                        // Track whether this student was modified.
                         if (originalPresent == nowSelected) {
                             modifiedStudents.remove(student.id)
                         } else {
                             modifiedStudents.add(student.id)
                         }
 
-                        listener?.onAttendanceChanged(
-                            modifiedStudents.map {
-                                SelectedStudent(it)
-                            } as ArrayList<AttendanceStudent>,
-                            "single"
-                        )
+                        // Send all currently selected IDs, not only modified IDs.
+                        notifySelection("single")
                     }
 
-                    notifyItemChanged(holder.adapterPosition)
+                    val adapterPosition = holder.adapterPosition
+
+                    if (adapterPosition != RecyclerView.NO_POSITION) {
+                        notifyItemChanged(adapterPosition)
+                    }
                 }
             }
         }
@@ -211,12 +215,7 @@ class AttandanceStudentsAdapter(
 
             notifyDataSetChanged()
 
-            listener?.onAttendanceChanged(
-                selectedStudents.map {
-                    AttendanceStudent(it)
-                } as ArrayList<AttendanceStudent>,
-                "all"
-            )
+            notifySelection("all")
         }
     }
 
@@ -225,12 +224,10 @@ class AttandanceStudentsAdapter(
         if (attendanceStatus.equals("attendance_not_given", true)) {
 
             selectedStudents.clear()
+
             notifyDataSetChanged()
 
-            listener?.onAttendanceChanged(
-                arrayListOf(),
-                "clear"
-            )
+            notifySelection("clear")
         }
     }
 
@@ -256,6 +253,6 @@ class AttandanceStudentsAdapter(
     }
 
     fun getSelectedStudents(): Set<Int> {
-        return selectedStudents
+        return selectedStudents.toSet()
     }
 }

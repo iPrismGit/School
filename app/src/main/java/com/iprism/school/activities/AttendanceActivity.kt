@@ -212,7 +212,7 @@ class AttendanceActivity : BaseActivity() {
             layoutManager = linearLayoutManager
             adapter = studentsAdapter
 
-            addOnScrollListener(object : RecyclerView.OnScrollListener() {
+           /* addOnScrollListener(object : RecyclerView.OnScrollListener() {
 
                 override fun onScrolled(
                     recyclerView: RecyclerView,
@@ -236,7 +236,7 @@ class AttendanceActivity : BaseActivity() {
                         }
                     }
                 }
-            })
+            })*/
 
             studentsAdapter.setupListener(object : OnAttendanceClickListener {
 
