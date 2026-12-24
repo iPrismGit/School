@@ -10,6 +10,7 @@ import com.iprism.school.adapters.StudentsAdapter.StudentViewHolder
 import com.iprism.school.databinding.ItemLoadingBinding
 import com.iprism.school.databinding.PlannerItemBinding
 import com.iprism.school.databinding.StudentItemBinding
+import com.iprism.school.model.plannersandresources.Link
 import com.iprism.school.model.plannersandresources.Planner
 import com.iprism.school.model.plannersandresources.PlannerInner
 import com.iprism.school.viewholders.ItemLoadingViewHolder
@@ -50,7 +51,8 @@ class PlannersAdapter(var context: Context, var planners: ArrayList<PlannerInner
             subject: String,
             description: String,
             category: String,
-            subCategory: String
+            subCategory: String,
+            links : ArrayList<Link>
         )
     }
 
@@ -63,7 +65,7 @@ class PlannersAdapter(var context: Context, var planners: ArrayList<PlannerInner
                 descriptionTxt.text = "Description : ${planner.description}"
                 dateTxt.text = "Date : ${planner.created_on}"
                 root.setOnClickListener { view ->
-                    listener.onItemClick(planner.id, "", planner.subject, planner.description, "", "")
+                    listener.onItemClick(planner.id, "", planner.subject, planner.description, "", "", planner.links)
                 }
             }
         }

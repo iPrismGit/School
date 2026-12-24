@@ -13,6 +13,7 @@ import com.iprism.school.adapters.PlannerDetailsAdapter
 import com.iprism.school.base.BaseActivity
 import com.iprism.school.databinding.ActivityPlannerDetailsBinding
 import com.iprism.school.interfaces.OnPlannerClickListener
+import com.iprism.school.model.plannersandresources.Link
 import com.iprism.school.model.plannersandresources.Pdf
 import com.iprism.school.model.plannersandresources.PlannersAndResourcesApiRequest
 import com.iprism.school.repositories.PlannersRepository
@@ -34,6 +35,7 @@ class PlannerDetailsActivity : BaseActivity() {
     private var subject = ""
     private var subCategory = ""
     private var description = ""
+    private var links: ArrayList<Link>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,6 +53,8 @@ class PlannerDetailsActivity : BaseActivity() {
         subject = intent.getStringExtra("subject").toString()
         subCategory = intent.getStringExtra("subCategory").toString()
         description = intent.getStringExtra("description").toString()
+        links = intent.getSerializableExtra("links") as? ArrayList<Link>
+        Log.d("links", links.toString())
         setupData()
         handleBack()
         initViewModel()

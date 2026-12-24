@@ -18,6 +18,7 @@ import com.iprism.school.base.BaseActivity
 import com.iprism.school.databinding.ActivityPlannersBinding
 import com.iprism.school.model.classteachermodel.Class
 import com.iprism.school.model.classteachermodel.ClassTeacherApiRequest
+import com.iprism.school.model.plannersandresources.Link
 import com.iprism.school.model.plannersandresources.PlannerInner
 import com.iprism.school.model.plannersandresources.PlannersAndResourcesApiRequest
 import com.iprism.school.repositories.AttendanceRepository
@@ -194,7 +195,8 @@ class PlannersActivity : BaseActivity() {
                     subject: String,
                     description: String,
                     category: String,
-                    subCategory: String
+                    subCategory: String,
+                    links : ArrayList<Link>
                 ) {
                     val intent = Intent(this@PlannersActivity, PlannerDetailsActivity::class.java)
                     intent.putExtra("id", id)
@@ -203,6 +205,7 @@ class PlannersActivity : BaseActivity() {
                     intent.putExtra("description", description)
                     intent.putExtra("category", category)
                     intent.putExtra("subCategory", subCategory)
+                    intent.putExtra("links", links)
                     startActivity(intent)
                 }
             })

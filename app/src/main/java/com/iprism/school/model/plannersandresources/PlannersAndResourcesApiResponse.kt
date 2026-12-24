@@ -40,6 +40,12 @@ data class Planner(
 
 )
 
+data class Link(
+
+    val link: String,
+
+) : java.io.Serializable
+
 data class PlannerInner(
 
     val category: String,
@@ -49,6 +55,7 @@ data class PlannerInner(
     val description: String,
     val id: String,
     val sub_category: String,
-    val subject: String
+    val subject: String,
+    val links: ArrayList<Link>
 
 )
