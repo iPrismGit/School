@@ -314,15 +314,16 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        android:visibility="gone">
 
                         <CheckBox
                             android:id="@+id/checkBoxAll"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:visibility="gone"
                             android:layout_marginStart="10dp"
-                            android:text="Select All" />
+                            android:text="Select All"
+                            android:visibility="gone" />
 
                         <CheckBox
                             android:id="@+id/parent_notification_cb"
