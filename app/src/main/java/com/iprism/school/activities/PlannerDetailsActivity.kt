@@ -1,17 +1,23 @@
 package com.iprism.school.activities
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.iprism.school.adapters.LinksAdapter
 import com.iprism.school.adapters.PlannerDetailsAdapter
 import com.iprism.school.base.BaseActivity
 import com.iprism.school.databinding.ActivityPlannerDetailsBinding
+import com.iprism.school.interfaces.LinkClickListener
 import com.iprism.school.interfaces.OnPlannerClickListener
 import com.iprism.school.model.plannersandresources.Link
 import com.iprism.school.model.plannersandresources.Pdf
@@ -71,6 +77,12 @@ class PlannerDetailsActivity : BaseActivity() {
         )
         plannersViewModel.fetchPlannerDetails(request)
         Log.d("PlannerDetailsRequest", request.toString())
+        if (links.isNullOrEmpty()) {
+            binding.linksLl.visibility = View.GONE
+        } else {
+            binding.linksLl.visibility = View.VISIBLE
+            setupLinks(links!!)
+        }
     }
 
     private fun initViewModel() {
@@ -135,6 +147,18 @@ class PlannerDetailsActivity : BaseActivity() {
         })
     }
 
+    private fun setupLinks(links: ArrayList<Link>) {
+        val linksAdapter = LinksAdapter(links)
+        binding.linksRv.adapter = linksAdapter
+        val gridLayoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        binding.linksRv.layoutManager = gridLayoutManager
+        linksAdapter.setupListener(object : LinkClickListener {
+            override fun onLinkClick(link: String) {
+                openLink(link)
+            }
+        })
+    }
+
     private fun handleBack() {
         binding.backIv.setOnClickListener { view ->
             finish()
@@ -147,6 +171,36 @@ class PlannerDetailsActivity : BaseActivity() {
             binding.messageTxt.text = "N/A"
         } else {
             binding.messageTxt.text = description
+        }
+    }
+
+    private fun openLink(link: String) {
+        if (link.isBlank()) {
+            Toast.makeText(this, " Link not available", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        try {
+            val meetingUrl = if (
+                link.startsWith("https://", true) ||
+                link.startsWith("http://", true)
+            ) link else "https://$link"
+
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(meetingUrl))
+            startActivity(intent)
+
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(
+                this,
+                "No supported app installed",
+                Toast.LENGTH_LONG
+            ).show()
+        } catch (e: Exception) {
+            Toast.makeText(
+                this,
+                "Unable to open Link",
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 }
